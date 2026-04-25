@@ -441,6 +441,22 @@ class RDSTest(BaseTest):
         resources = p.run()
         self.assertEqual(len(resources), 1)
 
+    def test_rds_delete_standalone_instances(self):
+        # Regression test for #10750: delete action must not skip standalone
+        # RDS instances (those with no DBClusterIdentifier).
+        session_factory = self.replay_flight_data("test_rds_delete_standalone")
+        p = self.load_policy(
+            {
+                "name": "rds-delete-standalone",
+                "resource": "rds",
+                "actions": [{"type": "delete", "skip-snapshot": True}],
+            },
+            config=dict(region="us-east-1"),
+            session_factory=session_factory,
+        )
+        resources = p.run()
+        self.assertEqual(len(resources), 2)
+
     def test_rds_available_engine_upgrades(self):
         session_factory = self.replay_flight_data(
             "test_rds_available_engine_upgrades", zdata=True
@@ -2287,5 +2303,5 @@ def test_rds_delete_logs_aurora_filter(test, rds_delete_aurora_filter):
     log_text = output.getvalue()
     test.assertEqual(
         log_text.strip(),
-        'delete implicitly filtered 0 of 1 resources key:DBClusterIdentifier on None',
+        'delete implicitly filtered 1 of 1 resources key:DBClusterIdentifier on None',
     )

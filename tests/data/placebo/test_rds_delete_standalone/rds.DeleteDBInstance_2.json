@@ -1,0 +1,65 @@
+{
+    "status_code": 200,
+    "data": {
+        "DBInstance": {
+            "DBInstanceIdentifier": "standalone-db-2",
+            "DBInstanceClass": "db.t3.micro",
+            "Engine": "postgres",
+            "DBInstanceStatus": "deleting",
+            "MasterUsername": "postgres",
+            "AllocatedStorage": 20,
+            "DBSecurityGroups": [],
+            "VpcSecurityGroups": [
+                {
+                    "VpcSecurityGroupId": "sg-aabbccdd",
+                    "Status": "active"
+                }
+            ],
+            "DBParameterGroups": [
+                {
+                    "DBParameterGroupName": "default.postgres16",
+                    "ParameterApplyStatus": "in-sync"
+                }
+            ],
+            "DBSubnetGroup": {
+                "DBSubnetGroupName": "default",
+                "DBSubnetGroupDescription": "default",
+                "VpcId": "vpc-12345678",
+                "SubnetGroupStatus": "Complete",
+                "Subnets": []
+            },
+            "PendingModifiedValues": {},
+            "MultiAZ": false,
+            "EngineVersion": "16.2",
+            "AutoMinorVersionUpgrade": true,
+            "ReadReplicaDBInstanceIdentifiers": [],
+            "LicenseModel": "postgresql-license",
+            "OptionGroupMemberships": [],
+            "PubliclyAccessible": false,
+            "StorageType": "gp2",
+            "DbInstancePort": 0,
+            "StorageEncrypted": false,
+            "DbiResourceId": "db-BBBBBBBBBBBBBBBBBBBBBBBBB",
+            "CACertificateIdentifier": "rds-ca-rsa2048-g1",
+            "DomainMemberships": [],
+            "CopyTagsToSnapshot": false,
+            "MonitoringInterval": 0,
+            "DBInstanceArn": "arn:aws:rds:us-east-1:123456789012:db:standalone-db-2",
+            "IAMDatabaseAuthenticationEnabled": false,
+            "PerformanceInsightsEnabled": false,
+            "DeletionProtection": false,
+            "AssociatedRoles": [],
+            "TagList": []
+        },
+        "ResponseMetadata": {
+            "RetryAttempts": 0,
+            "HTTPStatusCode": 200,
+            "RequestId": "ccddeegg-1234-5678-abcd-aabbccddeeff",
+            "HTTPHeaders": {
+                "x-amzn-requestid": "ccddeegg-1234-5678-abcd-aabbccddeeff",
+                "content-type": "text/xml",
+                "date": "Mon, 22 Apr 2026 12:00:02 GMT"
+            }
+        }
+    }
+}

@@ -578,8 +578,18 @@ class Delete(BaseAction):
 
     def process(self, dbs):
         skip = self.data.get('skip-snapshot', False)
-        # Can't delete an instance in an aurora cluster, use a policy on the cluster
-        dbs = self.filter_resources(dbs, 'DBClusterIdentifier', (None,))
+        # Can't delete an instance in an aurora cluster, use a policy on the cluster.
+        # filter_resources is avoided here because its JMESPath projection silently
+        # drops resources where the key is absent/null, causing standalone instances
+        # (which have no DBClusterIdentifier) to be incorrectly excluded. See #10750.
+        cluster_members = [db for db in dbs if db.get('DBClusterIdentifier')]
+        if cluster_members:
+            self.log.warning(
+                "delete implicitly filtered %d of %d resources "
+                "key:DBClusterIdentifier on None",
+                len(cluster_members), len(dbs),
+            )
+            dbs = [db for db in dbs if not db.get('DBClusterIdentifier')]
         # Concurrency feels like overkill here.
         client = local_session(self.manager.session_factory).client('rds')
         for db in dbs:
