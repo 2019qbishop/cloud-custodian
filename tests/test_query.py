@@ -198,3 +198,23 @@ class QueryResourceManagerTest(BaseTest):
         # Check that the warning message was logged
         self.assertTrue("Resource not found: get_core_network using" in output.getvalue())
         self.assertTrue(resources[0]["CoreNetworkArn"] not in output.getvalue())
+
+    def test_detail_spec_no_such_entity_iam(self):
+        # IAM uses NoSuchEntityException instead of ResourceNotFoundException.
+        # _scalar_augment must handle both without AttributeError.
+        session_factory = self.replay_flight_data(
+            "test_iam_role_scalar_augment_no_such_entity"
+        )
+        p = self.load_policy(
+            {"name": "iam-role-no-such-entity", "resource": "iam-role"},
+            session_factory=session_factory,
+        )
+        output = self.capture_logging(
+            name=p.resource_manager.log.name, level=logging.WARNING
+        )
+        resources = p.run()
+        # Only the role that still exists should be returned.
+        self.assertEqual(len(resources), 1)
+        self.assertEqual(resources[0]["RoleName"], "c7n-test-role-exists")
+        # A warning should have been logged for the missing role.
+        self.assertIn("Resource not found: get_role using", output.getvalue())
